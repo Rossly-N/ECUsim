@@ -22,6 +22,6 @@ class ECU:
                 cycle_cost += cost
                 self.logger.write(t, ch.name, true, raw, filt, err, det, cost)
             self.max_cycle_cost = max(self.max_cycle_cost, cycle_cost)
-            if cycle_cost > config.BUDGET_PER_CYCLE:
+            if cycle_cost > config.CYCLE_BUDGET:
                 self.budget_overruns += 1
         return self.logger.to_dataframe()

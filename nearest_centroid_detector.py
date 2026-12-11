@@ -2,7 +2,7 @@
 
 import numpy as np
 
-import config
+import sim_params as sp
 from detector import Detector
 from ring_buffer import RingBuffer
 
@@ -20,7 +20,7 @@ class NearestCentroidDetector(Detector):
         ((2500, 2000), True),    # spike: huge spread and deviation
     )
 
-    def __init__(self, window: int = config.DETECTOR_WINDOW,
+    def __init__(self, window: int = sp.DETECTOR_WINDOW,
                  centroids=DEFAULT_CENTROIDS, cost: int = 25):
         super().__init__(cost)
         self.window = window

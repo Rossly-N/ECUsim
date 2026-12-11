@@ -5,6 +5,7 @@ from abc import ABC, abstractmethod
 import numpy as np
 
 import config
+import sim_params as sp
 
 
 class Sensor(ABC):
@@ -43,13 +44,13 @@ class Sensor(ABC):
         if self._stuck_left > 0:                       # stuck-at in progress
             self._stuck_left -= 1
             raw, error = self._last_raw, True
-        elif self._rng.random() < config.P_ERROR_START:  # new error event
+        elif self._rng.random() < sp.P_ERROR_START:  # new error event
             self.n_error_events += 1
-            if self._rng.random() < config.P_SPIKE:      # spike: 1 sample
-                raw = int(self._rng.choice([config.ADC_MIN, config.ADC_MAX]))
+            if self._rng.random() < sp.P_SPIKE:      # spike: 1 sample
+                raw = int(self._rng.choice([sp.ADC_MIN, config.ADC_MAX]))
             else:                                        # stuck-at: 0.5 .. 2 s
                 self._stuck_left = int(self._rng.integers(
-                    config.STUCK_MIN_CYCLES, config.STUCK_MAX_CYCLES + 1)) - 1
+                    sp.STUCK_MIN_CYCLES, sp.STUCK_MAX_CYCLES + 1)) - 1
                 raw = self._last_raw
             error = True
 

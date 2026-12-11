@@ -8,7 +8,7 @@ import config
 class RingBuffer:
     """Fixed-length circular buffer holding the most recent raw values."""
 
-    def __init__(self, size: int = config.BUFFER_SIZE):
+    def __init__(self, size: int = config.BUF_LEN):
         self.size = size
         self._data = np.zeros(size, dtype=np.int16)
         self._head = 0       # index where the next value is written

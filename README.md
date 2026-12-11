@@ -11,7 +11,8 @@ Requires Python 3.10+, NumPy and Pandas only.
 
 | File | Class |
 |---|---|
-| `config.py` | constants (timing, ADC, buffer, budget, error model) |
+| `config.py` | official course constants (timing, ADC, buffer, budget), unchanged |
+| `sim_params.py` | extra parameters: sensor ranges/noise, error model, detector settings, seed |
 | `ring_buffer.py` | `RingBuffer` (np.int16, 32 values, no growth) |
 | `sensor.py` | `Sensor` (abstract): noise, ADC, error injection |
 | `temperature_sensor.py`, `acceleration_sensor.py` | concrete sensors |
@@ -38,10 +39,10 @@ The ECU (cycle loop, budget control), the sensor channels it owns, and the parts
 
 ## Design decisions / assumptions
 
-- **ADC range:** the task text prints "0 to 24095", which is a typo for 12 bits: 0..4095 is used.
+- **ADC range:** the task text prints "0 to 24095", which is a typo; the official `config.py` has `ADC_MAX = 4095`, which is used.
 - **Ring buffer holds raw values.** The task text says the filter result replaces the newest buffer value; here the filtered value is returned and logged instead, so the detector and later filter windows keep seeing true raw data (a moving average on already-filtered values would turn into a recursive filter).
 - **Warm-up:** during the first N-1 cycles the filters use the samples available so far.
 - **Error model:** each cycle starts an error with probability 10/6000. 50 % are spikes (0 or 4095, one sample), 50 % are stuck-at (frozen for 50..200 cycles = 0.5..2 s). Seed 44 gives 11 / 10 events.
 - **Detectors** are implemented but not attached in `main.py`, as the task describes only sensor + filter channels. The log column `detector_decision` is -1 when no detector is present. To use one, pass `detector=ThresholdDetector()` to `SensorChannel`.
 - **Cost per cycle** = sum of filter (+ detector) costs over all channels: 60 + 20 = 80 <= 300, no overruns.
-- `config.py` was not provided with the PDF, so it was written from the task description. Replace it with the official one if you have it, and keep the names used here.
+- `config.py` is the official file as provided. All other parameters are in `sim_params.py`, so `config.py` can be swapped for another version that keeps the same constant names.
