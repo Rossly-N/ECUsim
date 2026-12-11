@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 980" width="1330" height="980" font-family="Helvetica, Arial, sans-serif"><rect width="1330" height="980" fill="#fff"/><text x="20" y="28" font-size="16" font-weight="bold">ECU simulation - UML class diagram</text>
+<rect x="500" y="20" width="330" height="148" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="665.0" y="40" text-anchor="middle" font-weight="bold" font-size="14">ECU</text>
+<line x1="500" y1="50" x2="830" y2="50" stroke="#222"/>
+<text x="508" y="65" font-size="12">channels: list[SensorChannel]</text>
+<text x="508" y="82" font-size="12">n_cycles: int = 6000</text>
+<text x="508" y="99" font-size="12">logger: Logger</text>
+<text x="508" y="116" font-size="12">budget_overruns: int</text>
+<text x="508" y="133" font-size="12">max_cycle_cost: int</text>
+<line x1="500" y1="143" x2="830" y2="143" stroke="#222"/>
+<text x="508" y="158" font-size="12">run() : DataFrame</text>
+<rect x="960" y="40" width="340" height="114" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="1130.0" y="60" text-anchor="middle" font-weight="bold" font-size="14">Logger</text>
+<line x1="960" y1="70" x2="1300" y2="70" stroke="#222"/>
+<text x="968" y="85" font-size="12">_log: ndarray (fixed size, structured)</text>
+<text x="968" y="102" font-size="12">_i: int</text>
+<line x1="960" y1="112" x2="1300" y2="112" stroke="#222"/>
+<text x="968" y="127" font-size="12">write(t, channel, true, raw, filtered, error, detected, cost)</text>
+<text x="968" y="144" font-size="12">to_dataframe() : DataFrame</text>
+<rect x="500" y="260" width="330" height="165" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="665.0" y="280" text-anchor="middle" font-weight="bold" font-size="14">SensorChannel</text>
+<line x1="500" y1="290" x2="830" y2="290" stroke="#222"/>
+<text x="508" y="305" font-size="12">name: str</text>
+<text x="508" y="322" font-size="12">sensor: Sensor</text>
+<text x="508" y="339" font-size="12">filter: Filter</text>
+<text x="508" y="356" font-size="12">detector: Detector | None</text>
+<text x="508" y="373" font-size="12">buffer: RingBuffer</text>
+<line x1="500" y1="383" x2="830" y2="383" stroke="#222"/>
+<text x="508" y="398" font-size="12">cost : int</text>
+<text x="508" y="415" font-size="12">step(t) : tuple</text>
+<rect x="960" y="280" width="340" height="148" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="1130.0" y="300" text-anchor="middle" font-weight="bold" font-size="14">RingBuffer</text>
+<line x1="960" y1="310" x2="1300" y2="310" stroke="#222"/>
+<text x="968" y="325" font-size="12">size: int = 32</text>
+<text x="968" y="342" font-size="12">_data: ndarray[int16]</text>
+<text x="968" y="359" font-size="12">count: int</text>
+<line x1="960" y1="369" x2="1300" y2="369" stroke="#222"/>
+<text x="968" y="384" font-size="12">push(value)</text>
+<text x="968" y="401" font-size="12">last(n) : ndarray</text>
+<text x="968" y="418" font-size="12">newest() : int</text>
+<rect x="20" y="520" width="380" height="165" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="210.0" y="540" text-anchor="middle" font-weight="bold" font-size="14" font-style="italic">Sensor</text>
+<line x1="20" y1="550" x2="400" y2="550" stroke="#222"/>
+<text x="28" y="565" font-size="12">lo, hi: float  (measuring range)</text>
+<text x="28" y="582" font-size="12">noise_mean, noise_std: float</text>
+<text x="28" y="599" font-size="12">_rng: Generator</text>
+<text x="28" y="616" font-size="12">_stuck_left: int</text>
+<line x1="20" y1="626" x2="400" y2="626" stroke="#222"/>
+<text x="28" y="641" font-size="12" font-style="italic">true_value(t) : float</text>
+<text x="28" y="658" font-size="12">_adc(physical) : int</text>
+<text x="28" y="675" font-size="12">read(t) : (true, raw, error)</text>
+<rect x="460" y="520" width="330" height="97" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="625.0" y="540" text-anchor="middle" font-weight="bold" font-size="14" font-style="italic">Filter</text>
+<line x1="460" y1="550" x2="790" y2="550" stroke="#222"/>
+<text x="468" y="565" font-size="12">n: int  (window)</text>
+<text x="468" y="582" font-size="12">cost: int  (clock cycles)</text>
+<line x1="460" y1="592" x2="790" y2="592" stroke="#222"/>
+<text x="468" y="607" font-size="12" font-style="italic">apply(buffer) : int</text>
+<rect x="900" y="520" width="340" height="80" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="1070.0" y="540" text-anchor="middle" font-weight="bold" font-size="14" font-style="italic">Detector</text>
+<line x1="900" y1="550" x2="1240" y2="550" stroke="#222"/>
+<text x="908" y="565" font-size="12">cost: int  (clock cycles)</text>
+<line x1="900" y1="575" x2="1240" y2="575" stroke="#222"/>
+<text x="908" y="590" font-size="12" font-style="italic">detect(buffer) : bool</text>
+<rect x="10" y="790" width="190" height="63" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="105.0" y="810" text-anchor="middle" font-weight="bold" font-size="14">TemperatureSensor</text>
+<line x1="10" y1="820" x2="200" y2="820" stroke="#222"/>
+<line x1="10" y1="828" x2="200" y2="828" stroke="#222"/>
+<text x="18" y="843" font-size="12">true_value(t) : float</text>
+<rect x="220" y="790" width="190" height="63" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="315.0" y="810" text-anchor="middle" font-weight="bold" font-size="14">AccelerationSensor</text>
+<line x1="220" y1="820" x2="410" y2="820" stroke="#222"/>
+<line x1="220" y1="828" x2="410" y2="828" stroke="#222"/>
+<text x="228" y="843" font-size="12">true_value(t) : float</text>
+<rect x="440" y="790" width="170" height="63" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="525.0" y="810" text-anchor="middle" font-weight="bold" font-size="14">MovingAverageFilter</text>
+<line x1="440" y1="820" x2="610" y2="820" stroke="#222"/>
+<line x1="440" y1="828" x2="610" y2="828" stroke="#222"/>
+<text x="448" y="843" font-size="12">apply(buffer) : int</text>
+<rect x="630" y="790" width="170" height="63" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="715.0" y="810" text-anchor="middle" font-weight="bold" font-size="14">MedianFilter</text>
+<line x1="630" y1="820" x2="800" y2="820" stroke="#222"/>
+<line x1="630" y1="828" x2="800" y2="828" stroke="#222"/>
+<text x="638" y="843" font-size="12">apply(buffer) : int</text>
+<rect x="840" y="790" width="190" height="80" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="935.0" y="810" text-anchor="middle" font-weight="bold" font-size="14">ThresholdDetector</text>
+<line x1="840" y1="820" x2="1030" y2="820" stroke="#222"/>
+<text x="848" y="835" font-size="12">stuck_count: int</text>
+<line x1="840" y1="845" x2="1030" y2="845" stroke="#222"/>
+<text x="848" y="860" font-size="12">detect(buffer) : bool</text>
+<rect x="1050" y="790" width="250" height="97" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+<text x="1175.0" y="810" text-anchor="middle" font-weight="bold" font-size="14">NearestCentroidDetector</text>
+<line x1="1050" y1="820" x2="1300" y2="820" stroke="#222"/>
+<text x="1058" y="835" font-size="12">window: int</text>
+<text x="1058" y="852" font-size="12">points / labels: centroids</text>
+<line x1="1050" y1="862" x2="1300" y2="862" stroke="#222"/>
+<text x="1058" y="877" font-size="12">detect(buffer) : bool</text>
+<polygon points="210.0,685 201.0,701 219.0,701" fill="#fff" stroke="#222" stroke-width="1.3"/>
+<polyline points="210.0,701 210.0,745.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="105.0,745.5 315.0,745.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="105.0,745.5 105.0,790" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="315.0,745.5 315.0,790" fill="none" stroke="#222" stroke-width="1.3"/>
+<polygon points="625.0,617 616.0,633 634.0,633" fill="#fff" stroke="#222" stroke-width="1.3"/>
+<polyline points="625.0,633 625.0,711.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="525.0,711.5 715.0,711.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="525.0,711.5 525.0,790" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="715.0,711.5 715.0,790" fill="none" stroke="#222" stroke-width="1.3"/>
+<polygon points="1070.0,600 1061.0,616 1079.0,616" fill="#fff" stroke="#222" stroke-width="1.3"/>
+<polyline points="1070.0,616 1070.0,703.0" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="935.0,703.0 1175.0,703.0" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="935.0,703.0 935.0,790" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="1175.0,703.0 1175.0,790" fill="none" stroke="#222" stroke-width="1.3"/>
+<polygon points="665.0,168 658.0,175 665.0,182 672.0,175" fill="#222"/>
+<polyline points="665.0,182 665.0,260" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="673.0" y="252" font-size="11" text-anchor="start" fill="#333">1..*  channels</text>
+<polyline points="830,60 844,60 960,60" fill="none" stroke="#222" stroke-width="1.3"/>
+<polygon points="830,60 837,53 844,60 837,67" fill="#222"/>
+<text x="850" y="52" font-size="11" text-anchor="start" fill="#333">1</text>
+<polygon points="830,350 837,343 844,350 837,357" fill="#222"/>
+<polyline points="844,350 960,350" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="848" y="342" font-size="11" text-anchor="start" fill="#333">1</text>
+<polyline points="575.0,425 575.0,465 210.0,465 210.0,520" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="205.0,511 210.0,520 215.0,511" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="216.0" y="508" font-size="11" text-anchor="start" fill="#333">1</text>
+<polyline points="665.0,425 665.0,465 665.0,465 665.0,520" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="660.0,511 665.0,520 670.0,511" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="671.0" y="508" font-size="11" text-anchor="start" fill="#333">1</text>
+<polyline points="755.0,425 755.0,465 1070.0,465 1070.0,520" fill="none" stroke="#222" stroke-width="1.3"/>
+<polyline points="1065.0,511 1070.0,520 1075.0,511" fill="none" stroke="#222" stroke-width="1.3"/>
+<text x="1076.0" y="508" font-size="11" text-anchor="start" fill="#333">0..1</text>
+<text x="20" y="930" font-size="12">Italic names / methods = abstract.  Hollow triangle = inheritance.  Filled diamond = composition.  Open arrow = association (uses).</text>
+</svg>
